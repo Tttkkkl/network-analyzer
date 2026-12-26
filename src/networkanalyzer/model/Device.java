@@ -23,4 +23,5 @@ public class Device {
     public String toString(){
         return name + " (" +type+ ", " +location+ ")";
     }
+
 }
