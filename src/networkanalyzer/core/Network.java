@@ -110,7 +110,16 @@ public class Network {
     public String nameOf(int index){
         getGraph();
         return names[index];
-
+    }
+    public ArrayList<Device> getDevices(){
+        ArrayList<Device> list = new ArrayList<>();
+        for (String name : devices.keys()){
+            list.add(devices.get(name));
+        }
+        return list;
+    }
+    public ArrayList<Connection> getConnections(){
+        return new ArrayList<>(connections);
     }
 }
 
