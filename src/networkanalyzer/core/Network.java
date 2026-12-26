@@ -4,10 +4,14 @@ import edu.princeton.cs.algs4.SeparateChainingHashST;
 import networkanalyzer.model.Device;
 import networkanalyzer.model.Connection;
 import java.util.ArrayList;
+import edu.princeton.cs.algs4.Graph;
 
 public class Network {
     private final SeparateChainingHashST<String, Device> devices;
     private final ArrayList<Connection> connections;
+    private SeparateChainingHashST<String, Integer> indexes;
+    private String[] names;
+    private Graph graph;
     public Network(){
         devices = new SeparateChainingHashST<>();
         connections =new ArrayList<>();
@@ -16,7 +20,8 @@ public class Network {
         if (devices.contains(device.getName())){
             throw new IllegalArgumentException( "Device already exists: " + device.getName());
         }
-devices.put(device.getName(), device);
+        devices.put(device.getName(), device);
+        graph = null;
     }
     public void addConnection(String deviceA, String deviceB){
         if (!devices.contains(deviceA) || !devices.contains(deviceB)){
@@ -29,6 +34,7 @@ devices.put(device.getName(), device);
             throw new IllegalArgumentException("Connection already exists");
         }
         connections.add(new Connection(deviceA, deviceB));
+        graph = null;
     }
     public boolean hasConnection(String deviceA, String deviceB){
         for (Connection c : connections){
@@ -51,6 +57,7 @@ devices.put(device.getName(), device);
             boolean reversed = c.getDeviceA().equals(deviceB) && c.getDeviceB().equals(deviceA);
             if (same || reversed){
                 connections.remove(i);
+                graph = null;
                 return;
             }
 
@@ -67,6 +74,43 @@ devices.put(device.getName(), device);
             }
         }
         devices.delete(name);
+        graph = null;
+    }
+    private void buildGraph() {
+        indexes = new SeparateChainingHashST<>();
+        names = new String[devices.size()];
+        int next = 0;
+        for (String name : devices.keys()) {
+            indexes.put(name, next);
+            names[next] = name;
+            next++;
+        }
+        graph = new Graph(devices.size());
+        for (Connection c : connections) {
+            int a = indexes.get(c.getDeviceA());
+            int b = indexes.get(c.getDeviceB());
+            graph.addEdge(a, b);
+        }
+    }
+
+    public Graph getGraph() {
+        if (graph == null){
+            buildGraph();
+        }
+        return graph;
+    }
+    public int indexOf(String name) {
+        if (!devices.contains(name)) {
+            throw new IllegalArgumentException("Device not found");
+        }
+        getGraph();
+        return indexes.get(name);
+
+    }
+    public String nameOf(int index){
+        getGraph();
+        return names[index];
+
     }
 }
 
