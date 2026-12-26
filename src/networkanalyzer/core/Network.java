@@ -25,8 +25,22 @@ devices.put(device.getName(), device);
         if (deviceA.equals(deviceB)){
             throw new IllegalArgumentException("A device cannot connect to itself");
         }
+        if (hasConnection(deviceA, deviceB)){
+            throw new IllegalArgumentException("Connection already exists");
+        }
         connections.add(new Connection(deviceA, deviceB));
-
     }
-
+    public boolean hasConnection(String deviceA, String deviceB){
+        for (Connection c : connections){
+            if (c.getDeviceA().equals(deviceA) && c.getDeviceB().equals(deviceB)) {
+                return true;
+            }
+            if (c.getDeviceA().equals(deviceB) && c.getDeviceB().equals(deviceA)){
+                return true;
+            }
+        }
+        return false;
+    }
 }
+
+
