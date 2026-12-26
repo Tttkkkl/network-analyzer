@@ -41,6 +41,33 @@ devices.put(device.getName(), device);
         }
         return false;
     }
+    public void removeConnection(String deviceA, String deviceB){
+        if ( !hasConnection(deviceA, deviceB)){
+            throw new IllegalArgumentException("Connection not found");
+        }
+        for (int i=0; i< connections.size(); i++){
+            Connection c = connections.get(i);
+            boolean same = c.getDeviceA().equals(deviceA) && c.getDeviceB().equals(deviceB);
+            boolean reversed = c.getDeviceA().equals(deviceB) && c.getDeviceB().equals(deviceA);
+            if (same || reversed){
+                connections.remove(i);
+                return;
+            }
+
+        }
+    }
+    public void removeDevice(String name){
+        if (!devices.contains(name)){
+            throw new IllegalArgumentException("Device not found");
+        }
+        for (int i = connections.size() - 1; i>= 0; i--){
+            Connection c = connections.get(i);
+            if (c.getDeviceA().equals(name) || c.getDeviceB().equals(name)){
+                connections.remove(i);
+            }
+        }
+        devices.delete(name);
+    }
 }
 
 
