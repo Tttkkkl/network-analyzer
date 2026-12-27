@@ -6,8 +6,12 @@ import networkanalyzer.model.Device;
 
 public class NetworkTests {
     public static void main (String[] args) {
+
         testConnected();
         testShortestPath();
+        testEmptyNetwork();
+        testUnknownDevice();
+
     }
         private static void check(String testName, boolean passed){
             if (passed){
@@ -39,5 +43,22 @@ public class NetworkTests {
         network.addConnection("A", "D");
         NetworkAnalyzer analyzer = new NetworkAnalyzer(network);
     check("Shortest path is A to D", analyzer.shortestPath("A","D").size() == 2);
+    }
+    private static void testEmptyNetwork(){
+        Network network = new Network();
+        NetworkAnalyzer analyzer = new NetworkAnalyzer(network);
+        check("Empty network has no components", analyzer.components().size() == 0);
+    }
+    private static void testUnknownDevice(){
+        Network network = new Network();
+        network.addDevice(new Device("A", "PC", "ROOM 1"));
+        NetworkAnalyzer analyzer=new NetworkAnalyzer(network);
+        try {
+            analyzer.shortestPath("A","X");
+            check("Unknown device gives an error", false);
+        }catch (IllegalArgumentException e){
+            check("Unknown device gives an error", true);
+        }
+
     }
 }
