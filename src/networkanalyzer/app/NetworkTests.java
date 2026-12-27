@@ -75,7 +75,7 @@ public class NetworkTests {
             network.addDevice(new Device("A", "PC", "ROOM 1"));
             check("Duplicate device gives an error", false);
         } catch (IllegalArgumentException e) {
-            check("Duplicate divaces gives an error", true);
+            check("Duplicate device gives an error", true);
         }
     }
 }
